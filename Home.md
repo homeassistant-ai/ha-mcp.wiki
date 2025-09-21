@@ -1,1 +1,124 @@
-Welcome to the homeassistant-mcp wiki!
+# Home Assistant MCP Server - Development Roadmap
+
+## Overview
+
+This roadmap outlines the development path for enhancing the Home Assistant MCP Server. The roadmap is organized by priority levels (P1-P4) and focuses on expanding capabilities, improving user experience, and strengthening ecosystem integration.
+
+## Priorities
+
+### P1: Foundation & Distribution (Q3 2025)
+**Immediate impact features**
+
+#### P1-MCP-Registry: Official MCP Registry Publication
+- **Objective**: Publish to official Model Context Protocol Registry
+- **Impact**: Massive discoverability boost, official ecosystem recognition
+- **Dependencies**: Package validation, registry CLI setup, pypi project?
+- **[📋 Detailed Specification](P1-MCP-Registry)**
+
+#### P1-Docker-Image: Container Deployment Platform
+- **Objective**: Resolve the dependency for the next step (the HA Addon)
+- **Impact**: Simplified deployment, adoption
+- **Dependencies**: none
+- **Success Criteria**: Can deploy without uv, can run along side an HA container (eg: with docker-compose)
+- **[📋 Detailed Specification](P1-Docker-Image)**
+
+#### P1-HA-Addon: Package as Home Assistant Add-on
+- **Objective**: Native Home Assistant add-on for seamless integration
+- **Impact**: Zero-friction installation, HA ecosystem presence
+- **Dependencies**: Docker image deployment, Supervisor API integration, find the way to get a token and url of HA, find how to get in the store (if possible)
+- **[📋 Detailed Specification](P1-HA-Addon)**
+
+#### P1-WebSocket-Events: Enhanced Real-time Processing
+- **Objective**: Advanced WebSocket event filtering and data streaming
+- **Impact**: Superior real-time capabilities, performance optimization
+- **Dependencies**: Event processor architecture, pattern recognition
+- **Success Criteria**: can look back the events in the past minutes and can also listen for n seconds before getting back
+- **Notes**: We could use elicitation to ask to continue listening or not and for how much seconds. we can use progress fast mcp feature to stream the info back to the client
+- **[📋 Detailed Specification](P1-WebSocket-Events)**
+
+### P2: Advanced Features & Integration (Q4 2025)
+**Enhanced capabilities**
+
+#### P2-Backup-Handling: Configuration Backup and Rollback
+- **Objective**: Let MCP user have confidence it won't break their smart home
+- **Impact**: More adoption and unlock more workflows
+- **Success Criteria**: backup should not interrupt the flow of the LLM (for example, be fast or be done async) and be smartly triggered in a fashion that data loss would be minimal without storage or performance hog.
+- **Notes**: backup could be with HA implementation of backup, with version control, and/or with versioning of the objects.
+- **[📋 Detailed Specification](P2-Backup-Handling)**
+
+#### P2-MCP-Resources: Enhanced Resource Endpoints
+- **Objective**: resource system with entity data access
+- **Impact**: Richer AI context, improved assistant responses
+- **Dependencies**: some understanding of how resources are used by LLM
+- **[📋 Detailed Specification](P2-MCP-Resources)**
+
+#### P2-Token-Efficiency: AI Optimization System
+- **Objective**: Field filtering and response optimization for AI interactions (prevent wall of json answers to mcp tools)
+- **Impact**: Reduced token usage, faster responses, cost optimization
+- **Notes**: verbosity system? the client can ask for specific fields or short-long answers?
+- **Dependencies**: stats on response length by tool (can be generated with an automated performance test. make a small, medium and large home setup. run the tests and get stats on the tool uses.)
+- **Success Metrics**: 50% token reduction on large home assistant instance
+- **[📋 Detailed Specification](P2-Token-Efficiency)**
+
+#### P2-Core-Integration: Home Assistant Core MCP Bridge
+- **Objective**: Seamless integration with HA's native MCP server
+- **Impact**: Best of both worlds, native HA features + enhancements
+- **Dependencies**: SSE client, protocol translation, hybrid registry
+- **Success Metrics**: Transparent operation, enhanced tool coverage
+- **[📋 Detailed Specification](P2-Core-Integration)**
+
+### P3: Ecosystem & Management (Q1 2026)
+**Tune it**
+
+#### P3-Support-More-Use-Cases
+- **Objective**: Assess tool coverage and add missing features
+- **Dependencies**: Real world feedback (open issue please)
+
+#### P3-Tool-Disabling: Selective Tool Management
+- **Objective**: Toggle to disable tools that are redundant with core MCP implementation (no need to have 2 tools to turn off an entity)
+- **Dependencies**: P2-Core-Integration: Home Assistant Core MCP Bridge
+- **[📋 Detailed Specification](P3-Tool-Disabling)**
+
+#### P3-HA-Update-Assistant: Intelligent Update Management
+- **Objective**: AI-powered Home Assistant update analysis and planning
+- **Impact**: Safer updates, changelog assessment, automated planning and execution.
+- **[📋 Detailed Specification](P3-HA-Update-Assistant)**
+
+### P4: Innovation & Community (Q2 2026)
+**Advanced features that push the boundaries of AI-home automation**
+
+#### P4-Guided-Conversations: Interactive Conversation System
+- **Objective**: Multi-turn conversation workflows for common use cases (MCP prompt resource)
+
+#### P4-Register-with-More-MCP-Registries
+- **Objective**: Check at https://mastra.ai/mcp-registry-registry for registries for this MCP.
+
+#### P4-Addon-Management: Complete Add-on Lifecycle
+- **Objective**: Full Home Assistant add-on management capabilities
+- **[📋 Detailed Specification](P4-Addon-Management)**
+
+#### P4-HACS-Integration: Custom Component Management
+- **Objective**: HACS integration for custom components
+- **[📋 Detailed Specification](P4-HACS-Integration)**
+
+## Future Vision (2026+)
+
+- Long history search and analysis
+> "My automation is not starting once or twice a month. check the problem and fix it"
+
+- Historical Data Analysis and predictive smart home (might not be an MCP, but MCP could be used to focus research area)
+Source comprehensive entity history and apply AI-powered insights. Propose new automation. Detect bugs.
+
+- Have an automated butler for your HA instance. Clean unused code and resources once in a while.
+
+- We should port features to Home Assistant Core when they are battle tested and not too edgy (this mcp would remain here for cutting edge features).
+
+## Quick Links
+
+- [Main Repository](https://github.com/homeassistant-mcp/homeassistant-mcp)
+- [Project Board](https://github.com/orgs/homeassistant-mcp/projects/1)
+- [Issues](https://github.com/homeassistant-mcp/homeassistant-mcp/issues)
+
+## Random Ideas
+
+Coming soon.
