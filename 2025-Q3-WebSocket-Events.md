@@ -1,4 +1,4 @@
-# P1-WebSocket-Events: Enhanced Real-time Processing
+# WebSocket Events: Enhanced Real-time Processing
 
 ## Overview
 

@@ -1,4 +1,4 @@
-# P2-Token-Efficiency: AI Optimization System
+# Token Efficiency: AI Optimization System
 
 ## Overview
 

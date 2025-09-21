@@ -1,4 +1,4 @@
-# P3-HA-Update-Assistant: Intelligent Update Management
+# HA Update Assistant: Intelligent Update Management
 
 ## Overview
 

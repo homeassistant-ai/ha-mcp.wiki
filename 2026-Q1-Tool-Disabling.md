@@ -1,4 +1,4 @@
-# P3-Tool-Disabling: Selective Tool Management
+# Tool Disabling: Selective Tool Management
 
 ## Overview
 
@@ -9,7 +9,7 @@ Simple toggle system to disable JLD tools that are redundant with Home Assistant
 ### JLD Tool Architecture
 - **Registry Pattern**: `ToolsRegistry` manages 20+ MCP tools
 - **Tool Categories**: Search, device control, convenience tools
-- **Core Integration**: With P2-Core-Integration, some tools may be redundant
+- **Core Integration**: With Core Integration, some tools may be redundant
 
 ### Redundancy Problem
 - **Duplicate Functionality**: JLD and Core may both provide entity control tools
@@ -99,7 +99,7 @@ async def ha_toggle_redundant_tools(enable: bool = True) -> str:
 
 ## Dependencies
 
-- **P2-Core-Integration**: Required to detect when Core MCP tools are available
+- **Core Integration**: Required to detect when Core MCP tools are available
 
 ## Benefits
 

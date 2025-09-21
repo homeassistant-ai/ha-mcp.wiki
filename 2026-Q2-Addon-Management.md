@@ -1,4 +1,4 @@
-# P4-Addon-Management: Add-on Lifecycle Management
+# Addon Management: Add-on Lifecycle Management
 
 ## Overview
 

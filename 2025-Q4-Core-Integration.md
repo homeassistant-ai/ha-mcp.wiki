@@ -1,4 +1,4 @@
-# P2-Core-Integration: Home Assistant Core MCP Server Integration
+# Core Integration: Home Assistant Core MCP Server Integration
 
 ## Overview
 

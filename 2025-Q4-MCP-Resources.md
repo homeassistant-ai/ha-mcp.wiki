@@ -1,4 +1,4 @@
-# P2-MCP-Resources: Enhanced Resource Endpoints
+# MCP Resources: Enhanced Resource Endpoints
 
 ## Overview
 

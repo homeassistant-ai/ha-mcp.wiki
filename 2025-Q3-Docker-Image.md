@@ -1,4 +1,4 @@
-# P1-Docker-Image: Container Deployment Platform
+# Docker Image: Container Deployment Platform
 
 ## Overview
 

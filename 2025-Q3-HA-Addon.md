@@ -1,4 +1,4 @@
-# P1-HA-Addon: Package as Home Assistant Add-on
+# HA Addon: Package as Home Assistant Add-on
 
 ## Overview
 
@@ -13,7 +13,7 @@ Create a native Home Assistant add-on for seamless integration, providing zero-f
 - **No Auto-discovery**: Cannot automatically find Home Assistant URL/credentials
 
 ### Dependencies & Goals
-- **Docker Image Deployment**: Requires P1-Docker-Image completion
+- **Docker Image Deployment**: Requires Docker Image completion
 - **Supervisor API Integration**: Leverage Home Assistant Supervisor APIs
 - **Token/URL Discovery**: Find the way to get Home Assistant token and URL automatically
 - **Store Integration**: Find how to get in the add-on store (if possible)
@@ -86,7 +86,7 @@ class HADiscovery:
 ## Implementation Approach
 
 ### Phase 1: Basic Add-on Structure
-1. **Docker Integration**: Build on P1-Docker-Image foundation
+1. **Docker Integration**: Build on Docker Image foundation
 2. **Add-on Scaffold**: Create basic Home Assistant add-on structure
 3. **Supervisor API**: Implement connection to Home Assistant APIs
 4. **Basic Discovery**: Implement URL and token discovery mechanisms

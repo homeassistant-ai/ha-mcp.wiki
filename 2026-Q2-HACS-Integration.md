@@ -1,4 +1,4 @@
-# P4-HACS-Integration: Custom Component Management
+# HACS Integration: Custom Component Management
 
 ## Overview
 

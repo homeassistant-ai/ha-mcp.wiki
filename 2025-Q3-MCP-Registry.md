@@ -1,4 +1,4 @@
-# P1-MCP-Registry: Official MCP Registry Publication
+# MCP Registry: Official MCP Registry Publication
 
 ## Overview
 
