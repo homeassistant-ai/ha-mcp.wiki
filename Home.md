@@ -13,20 +13,20 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 - **Objective**: Publish to official Model Context Protocol Registry
 - **Impact**: Massive discoverability boost, official ecosystem recognition
 - **Dependencies**: Package validation, registry CLI setup, pypi project?
-- **[📋 Detailed Specification](P1-MCP-Registry)**
+- **[📋 Detailed Specification](2025-Q3/P1-MCP-Registry)**
 
 #### P1-Docker-Image: Container Deployment Platform
 - **Objective**: Resolve the dependency for the next step (the HA Addon)
 - **Impact**: Simplified deployment, adoption
 - **Dependencies**: none
 - **Success Criteria**: Can deploy without uv, can run along side an HA container (eg: with docker-compose)
-- **[📋 Detailed Specification](P1-Docker-Image)**
+- **[📋 Detailed Specification](2025-Q3/P1-Docker-Image)**
 
 #### P1-HA-Addon: Package as Home Assistant Add-on
 - **Objective**: Native Home Assistant add-on for seamless integration
 - **Impact**: Zero-friction installation, HA ecosystem presence
 - **Dependencies**: Docker image deployment, Supervisor API integration, find the way to get a token and url of HA, find how to get in the store (if possible)
-- **[📋 Detailed Specification](P1-HA-Addon)**
+- **[📋 Detailed Specification](2025-Q3/P1-HA-Addon)**
 
 #### P1-WebSocket-Events: Enhanced Real-time Processing
 - **Objective**: Advanced WebSocket event filtering and data streaming
@@ -34,7 +34,7 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 - **Dependencies**: Event processor architecture, pattern recognition
 - **Success Criteria**: can look back the events in the past minutes and can also listen for n seconds before getting back
 - **Notes**: We could use elicitation to ask to continue listening or not and for how much seconds. we can use progress fast mcp feature to stream the info back to the client
-- **[📋 Detailed Specification](P1-WebSocket-Events)**
+- **[📋 Detailed Specification](2025-Q3/P1-WebSocket-Events)**
 
 ### P2: Advanced Features & Integration (Q4 2025)
 **Enhanced capabilities**
@@ -44,13 +44,13 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 - **Impact**: More adoption and unlock more workflows
 - **Success Criteria**: backup should not interrupt the flow of the LLM (for example, be fast or be done async) and be smartly triggered in a fashion that data loss would be minimal without storage or performance hog.
 - **Notes**: backup could be with HA implementation of backup, with version control, and/or with versioning of the objects.
-- **[📋 Detailed Specification](P2-Backup-Handling)**
+- **[📋 Detailed Specification](2025-Q4/P2-Backup-Handling)**
 
 #### P2-MCP-Resources: Enhanced Resource Endpoints
 - **Objective**: resource system with entity data access
 - **Impact**: Richer AI context, improved assistant responses
 - **Dependencies**: some understanding of how resources are used by LLM
-- **[📋 Detailed Specification](P2-MCP-Resources)**
+- **[📋 Detailed Specification](2025-Q4/P2-MCP-Resources)**
 
 #### P2-Token-Efficiency: AI Optimization System
 - **Objective**: Field filtering and response optimization for AI interactions (prevent wall of json answers to mcp tools)
@@ -58,14 +58,14 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 - **Notes**: verbosity system? the client can ask for specific fields or short-long answers?
 - **Dependencies**: stats on response length by tool (can be generated with an automated performance test. make a small, medium and large home setup. run the tests and get stats on the tool uses.)
 - **Success Metrics**: 50% token reduction on large home assistant instance
-- **[📋 Detailed Specification](P2-Token-Efficiency)**
+- **[📋 Detailed Specification](2025-Q4/P2-Token-Efficiency)**
 
 #### P2-Core-Integration: Home Assistant Core MCP Bridge
 - **Objective**: Seamless integration with HA's native MCP server
 - **Impact**: Best of both worlds, native HA features + enhancements
 - **Dependencies**: SSE client, protocol translation, hybrid registry
 - **Success Metrics**: Transparent operation, enhanced tool coverage
-- **[📋 Detailed Specification](P2-Core-Integration)**
+- **[📋 Detailed Specification](2025-Q4/P2-Core-Integration)**
 
 ### P3: Ecosystem & Management (Q1 2026)
 **Tune it**
@@ -77,12 +77,12 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 #### P3-Tool-Disabling: Selective Tool Management
 - **Objective**: Toggle to disable tools that are redundant with core MCP implementation (no need to have 2 tools to turn off an entity)
 - **Dependencies**: P2-Core-Integration: Home Assistant Core MCP Bridge
-- **[📋 Detailed Specification](P3-Tool-Disabling)**
+- **[📋 Detailed Specification](2026-Q1/P3-Tool-Disabling)**
 
 #### P3-HA-Update-Assistant: Intelligent Update Management
 - **Objective**: AI-powered Home Assistant update analysis and planning
 - **Impact**: Safer updates, changelog assessment, automated planning and execution.
-- **[📋 Detailed Specification](P3-HA-Update-Assistant)**
+- **[📋 Detailed Specification](2026-Q1/P3-HA-Update-Assistant)**
 
 ### P4: Innovation & Community (Q2 2026)
 **Advanced features that push the boundaries of AI-home automation**
@@ -95,11 +95,11 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 
 #### P4-Addon-Management: Complete Add-on Lifecycle
 - **Objective**: Full Home Assistant add-on management capabilities
-- **[📋 Detailed Specification](P4-Addon-Management)**
+- **[📋 Detailed Specification](2026-Q2/P4-Addon-Management)**
 
 #### P4-HACS-Integration: Custom Component Management
 - **Objective**: HACS integration for custom components
-- **[📋 Detailed Specification](P4-HACS-Integration)**
+- **[📋 Detailed Specification](2026-Q2/P4-HACS-Integration)**
 
 ## Future Vision (2026+)
 
