@@ -121,4 +121,4 @@ Source comprehensive entity history and apply AI-powered insights. Propose new a
 
 ## Random Ideas
 
-Coming soon.
+This idea: https://github.com/hpohlmann/home-assistant-mcp?tab=readme-ov-file#dynamic-entity-exposure
