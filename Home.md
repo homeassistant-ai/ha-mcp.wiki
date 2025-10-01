@@ -122,6 +122,7 @@ Source comprehensive entity history and apply AI-powered insights. Propose new a
 ## Random Ideas
 
 This idea: https://github.com/hpohlmann/home-assistant-mcp?tab=readme-ov-file#dynamic-entity-exposure
+Could be done with elicitation or with conversation.process.
 
 Review the ha_get_overview tool to get less details by default
 
