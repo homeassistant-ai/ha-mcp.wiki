@@ -125,7 +125,7 @@ This idea: https://github.com/hpohlmann/home-assistant-mcp?tab=readme-ov-file#dy
 
 Review the ha_get_overview tool to get less details by default
 
-split ha_manage_* into 2 : ha_upsert_* and ha_get_* to fillout the hints https://gofastmcp.com/servers/tools#param-annotations
+split ha_manage_* into 3 : ha_manage_get_*, ha_manage_upsert_* and ha_manage_del_* to fillout the hints https://gofastmcp.com/servers/tools#param-annotations
 
 when in a addon, backup using git instead of full backup feature
 when in a addon, use a self-containned git-versionned yaml file system to get fast revision of automation
