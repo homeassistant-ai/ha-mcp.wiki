@@ -119,18 +119,41 @@ Source comprehensive entity history and apply AI-powered insights. Propose new a
 - [Project Board](https://github.com/orgs/homeassistant-mcp/projects/1)
 - [Issues](https://github.com/homeassistant-mcp/homeassistant-mcp/issues)
 
+## Technical Debt
+
+See [docs/TECH_DEBT.md](https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/TECH_DEBT.md) for comprehensive tracking.
+
+### High Priority
+- **Split registry.py** - File is 1100+ lines, needs modular structure (backup.py, config.py, device_control.py, search.py, system.py)
+- **Implement restore testing** - Actual backup restore E2E tests (tricky: requires HA restart handling)
+
+### Medium Priority
+- **Auto-detect BACKUP_HINT level** - Make `BACKUP_HINT=auto` intelligently choose based on operation type, user schedule, session context
+
+### Low Priority
+- WebSocket connection pooling
+- Backup progress reporting with MCP Context
+- Incremental backup support (if HA API adds support)
+
 ## Random Ideas
 
 This idea: https://github.com/hpohlmann/home-assistant-mcp?tab=readme-ov-file#dynamic-entity-exposure
 Could be done with elicitation or with conversation.process.
 
-Review the ha_get_overview tool to get less details by default
-
 when in a addon, backup using git instead of full backup feature
 when in a addon, use a self-containned git-versionned yaml file system to get fast revision of automation
 when in a addon, use a self-containned git-versionned custom_component to make advanced automations
 
+**BACKUP_HINT auto-detection ideas:**
+- Detect operation type (delete vs modify)
+- Check if entity definition can be fetched
+- Parse user's HA backup schedule
+- Track time since last backup
+- Identify first operation of day/session
+
 ## ✅Done
 
 split ha_manage_* into 3 : ha_manage_get_*, ha_manage_upsert_* and ha_manage_del_* to fillout the hints https://gofastmcp.com/servers/tools#param-annotations
+
+Review the ha_get_overview tool to get less details by default - Added detail_level parameter (minimal/standard/full) with configurable options
 
