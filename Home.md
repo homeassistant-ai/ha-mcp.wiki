@@ -216,6 +216,8 @@ src/ha_mcp/tools/
 - Smaller backup sizes
 - Requires HA API support (may not be available)
 
+### 7. cleanup old backups
+
 ---
 
 ### Process Improvements
