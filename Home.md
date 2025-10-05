@@ -216,7 +216,9 @@ src/ha_mcp/tools/
 - Smaller backup sizes
 - Requires HA API support (may not be available)
 
-### 7. cleanup old backups
+### x. cleanup old backups
+Deletion of backup is not exposed to as service. We would need to put a timestamp on the name. (ex: + 7 days). then have something async that check for old backup... not that clean, but  this async pattern could be also used to clean temporary automation (scheduled actions, helpers, ...).
+
 
 ---
 
