@@ -1,5 +1,34 @@
 # Home Assistant MCP Server - Development Roadmap
 
+
+## Random Ideas
+
+### 1
+This idea: https://github.com/hpohlmann/home-assistant-mcp?tab=readme-ov-file#dynamic-entity-exposure
+Could be done with elicitation or with conversation.process.
+
+### 2
+
+when in a addon, backup using git instead of full backup feature
+when in a addon, use a self-containned git-versionned yaml file system to get fast revision of automation
+when in a addon, use a self-containned git-versionned custom_component to make advanced automations
+
+###  3
+
+**BACKUP_HINT auto-detection ideas:**
+- Detect operation type (delete vs modify)
+- Check if entity definition can be fetched
+- Parse user's HA backup schedule
+- Track time since last backup
+- Identify first operation of day/session
+
+### 4
+
+Update the roadmap for when the native MCP server will have more tools : we should integrate with it rather than duplicate.
+
+
+
+
 ## Overview
 
 This roadmap outlines the development path for enhancing the Home Assistant MCP Server. The roadmap is organized by priority levels (P1-P4) and focuses on expanding capabilities, improving user experience, and strengthening ecosystem integration.
@@ -256,21 +285,7 @@ When resolving debt items:
 3. Update/remove the item from this list
 4. Add any new debt discovered during work
 
-## Random Ideas
 
-This idea: https://github.com/hpohlmann/home-assistant-mcp?tab=readme-ov-file#dynamic-entity-exposure
-Could be done with elicitation or with conversation.process.
-
-when in a addon, backup using git instead of full backup feature
-when in a addon, use a self-containned git-versionned yaml file system to get fast revision of automation
-when in a addon, use a self-containned git-versionned custom_component to make advanced automations
-
-**BACKUP_HINT auto-detection ideas:**
-- Detect operation type (delete vs modify)
-- Check if entity definition can be fetched
-- Parse user's HA backup schedule
-- Track time since last backup
-- Identify first operation of day/session
 
 ## ✅Done
 
