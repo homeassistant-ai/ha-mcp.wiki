@@ -118,7 +118,7 @@ Based on official registry documentation:
 ## Registry Benefits
 
 ### For Users
-- **Easy Discovery**: Find JLD via official MCP registry search
+- **Easy Discovery**: Find ha-mcp via official MCP registry search
 - **Simplified Installation**: One-command installation process
 - **Trusted Source**: Official registry provides security validation
 - **Update Notifications**: Automatic awareness of new versions

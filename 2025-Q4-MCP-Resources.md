@@ -2,12 +2,12 @@
 
 ## Overview
 
-Develop a comprehensive MCP resource system with entity data access to provide richer AI context and improved assistant responses. This builds on JLD's existing documentation resources by adding data access patterns that help AI assistants better understand and work with Home Assistant entities.
+Develop a comprehensive MCP resource system with entity data access to provide richer AI context and improved assistant responses. This builds on ha-mcp's existing documentation resources by adding data access patterns that help AI assistants better understand and work with Home Assistant entities.
 
 ## Current State Analysis
 
-### Existing JLD Resources
-JLD currently implements documentation-focused resources in `src/homeassistant_mcp/resources/manager.py`:
+### Existing ha-mcp Resources
+ha-mcp currently implements documentation-focused resources in `src/homeassistant_mcp/resources/manager.py`:
 - `entity-docs://media_player` - Home Assistant media_player documentation
 - `entity-docs://climate` - Climate control documentation
 - `entity-docs://fan` - Fan control documentation
@@ -100,7 +100,7 @@ def register_mcp_resources(mcp: "FastMCP") -> None:
 
 - **Functional**: All resource endpoints responding correctly
 - **Performance**: Resource generation time <200ms for single entities
-- **Integration**: Seamless integration with existing JLD tools
+- **Integration**: Seamless integration with existing ha-mcp tools
 - **User Experience**: Improved AI context and assistant responses
 
 This feature focuses on understanding LLM resource usage patterns before implementing a comprehensive entity data access system that enhances AI assistant capabilities.

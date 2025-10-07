@@ -2,17 +2,17 @@
 
 ## Overview
 
-Simple toggle system to disable JLD tools that are redundant with Home Assistant Core MCP implementation. When Core Integration is active, users can choose to disable JLD tools that duplicate Core functionality to avoid having two tools that do the same thing.
+Simple toggle system to disable ha-mcp tools that are redundant with Home Assistant Core MCP implementation. When Core Integration is active, users can choose to disable ha-mcp tools that duplicate Core functionality to avoid having two tools that do the same thing.
 
 ## Current State Analysis
 
-### JLD Tool Architecture
+### ha-mcp Tool Architecture
 - **Registry Pattern**: `ToolsRegistry` manages 20+ MCP tools
 - **Tool Categories**: Search, device control, convenience tools
 - **Core Integration**: With Core Integration, some tools may be redundant
 
 ### Redundancy Problem
-- **Duplicate Functionality**: JLD and Core may both provide entity control tools
+- **Duplicate Functionality**: ha-mcp and Core may both provide entity control tools
 - **User Confusion**: Multiple tools for same operation
 - **Performance**: Unnecessary tool registration overhead
 
@@ -107,4 +107,4 @@ async def ha_toggle_redundant_tools(enable: bool = True) -> str:
 - **Cleaner Interface**: Reduced tool clutter for users
 - **Performance**: Fewer registered tools when redundant
 
-This simple toggle system ensures users don't have duplicate tools when using both JLD and Core MCP implementations.
+This simple toggle system ensures users don't have duplicate tools when using both ha-mcp and Core MCP implementations.

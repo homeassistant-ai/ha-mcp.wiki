@@ -6,8 +6,8 @@ HACS integration for custom components management. Enable AI assistants to disco
 
 ## Current State Analysis
 
-### JLD HACS Capabilities
-JLD currently lacks HACS integration:
+### ha-mcp HACS Capabilities
+ha-mcp currently lacks HACS integration:
 - No HACS package discovery
 - No custom component management
 - No community integration support
@@ -89,7 +89,7 @@ class HACSHelper:
 3. **Repository Validation**: Add proper validation and error handling
 
 ### Phase 2: Enhanced Features
-1. **Fuzzy Search Integration**: Integrate with existing JLD search
+1. **Fuzzy Search Integration**: Integrate with existing ha-mcp search
 2. **WebSocket Integration**: Monitor HACS events
 3. **Caching Strategy**: Optimize performance with caching
 

@@ -6,7 +6,7 @@ AI-powered Home Assistant update analysis and planning system. Provides safer up
 
 ## Current State Analysis
 
-### JLD Capabilities
+### ha-mcp Capabilities
 - **Configuration Access**: Can retrieve HA configuration and entity states
 - **AI Integration**: Can analyze and process information
 - **Service Management**: Can call services and manage entities

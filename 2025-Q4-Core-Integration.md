@@ -2,11 +2,11 @@
 
 ## Overview
 
-Seamless integration with Home Assistant's native MCP server to deliver the best of both worlds: native HA features combined with JLD's enhancements. This creates a unified MCP ecosystem where users can choose between standalone operation (current JLD) and native Home Assistant integration (Core), with the ability to combine both approaches for enhanced functionality.
+Seamless integration with Home Assistant's native MCP server to deliver the best of both worlds: native HA features combined with ha-mcp's enhancements. This creates a unified MCP ecosystem where users can choose between standalone operation (current ha-mcp) and native Home Assistant integration (Core), with the ability to combine both approaches for enhanced functionality.
 
 ## Current State Analysis
 
-### JLD Implementation (FastMCP-based)
+### ha-mcp Implementation (FastMCP-based)
 - **Architecture**: Standalone FastMCP server with `HomeAssistantSmartMCPServer`
 - **Transport**: stdio/HTTP with FastMCP protocol handling
 - **Tools**: 20+ comprehensive tools via `ToolsRegistry`
@@ -28,7 +28,7 @@ Seamless integration with Home Assistant's native MCP server to deliver the best
 ```python
 # src/homeassistant_mcp/integrations/core_bridge.py
 class CoreMCPBridge:
-    """Bridge between JLD FastMCP and Core MCP Server."""
+    """Bridge between ha-mcp FastMCP and Core MCP Server."""
 
     def __init__(self, core_endpoint: str, session_config: dict):
         self.core_endpoint = core_endpoint  # SSE endpoint
@@ -82,9 +82,9 @@ class GlobalSettings(BaseSettings):
 ```
 
 #### Mode Definitions
-- **replace**: Use only Core tools, JLD acts as enhanced client
-- **augment**: Combine JLD tools + Core tools (default)
-- **fallback**: Use Core tools when JLD tools fail
+- **replace**: Use only Core tools, ha-mcp acts as enhanced client
+- **augment**: Combine ha-mcp tools + Core tools (default)
+- **fallback**: Use Core tools when ha-mcp tools fail
 
 ### 3. Enhanced Tool Integration
 
@@ -92,7 +92,7 @@ class GlobalSettings(BaseSettings):
 ```python
 # src/homeassistant_mcp/integrations/tool_sync.py
 class ToolSynchronizationService:
-    """Manages tool synchronization between JLD and Core."""
+    """Manages tool synchronization between ha-mcp and Core."""
 
     async def sync_tools(self):
         """Periodically sync tool definitions."""
@@ -140,8 +140,8 @@ class CoreAuthManager:
 ```
 
 #### Permission Bridging
-- Map JLD configuration to Core LLM API permissions
-- Ensure tool access follows both JLD and Core security models
+- Map ha-mcp configuration to Core LLM API permissions
+- Ensure tool access follows both ha-mcp and Core security models
 - Handle authentication token rotation
 
 ### 5. Enhanced Features
@@ -169,7 +169,7 @@ async def ha_compare_tool_capabilities(
     jld_tool: str,
     core_tool: str = None
 ) -> str:
-    """Compare capabilities between JLD and Core tools."""
+    """Compare capabilities between ha-mcp and Core tools."""
 ```
 
 #### Advanced Integration Features
@@ -179,7 +179,7 @@ async def ha_sync_llm_context(
     sync_conversation_history: bool = False,
     sync_preferences: bool = True
 ) -> str:
-    """Sync LLM context between JLD and Core."""
+    """Sync LLM context between ha-mcp and Core."""
 
 @log_tool_usage
 async def ha_manage_integration_mode(
@@ -200,7 +200,7 @@ async def ha_manage_integration_mode(
 ### Phase 2: Hybrid Registry
 1. **Tool Discovery**: Auto-discover Core tools on startup
 2. **Conflict Resolution**: Handle duplicate tool names with prefixing
-3. **Dynamic Registration**: Register Core tools as JLD MCP tools
+3. **Dynamic Registration**: Register Core tools as ha-mcp MCP tools
 4. **Error Handling**: Graceful fallbacks for Core unavailability
 
 ### Phase 3: Advanced Features
@@ -236,7 +236,7 @@ CORE_INTEGRATION = {
     "mode": "augment",
     "tool_mapping": {
         "ha_call_service": "core_call_service",  # Use Core version
-        "ha_get_state": "jld_get_state",         # Use JLD version
+        "ha_get_state": "jld_get_state",         # Use ha-mcp version
     },
     "excluded_core_tools": ["conversation.process"],
     "sync_interval": 300
@@ -247,7 +247,7 @@ CORE_INTEGRATION = {
 
 ### Transparent Operation
 - Users interact with unified tool set without knowing origins
-- Automatic failover from JLD to Core tools when appropriate
+- Automatic failover from ha-mcp to Core tools when appropriate
 - Clear tool provenance in responses when requested
 
 ### Configuration Flexibility
@@ -263,7 +263,7 @@ CORE_INTEGRATION = {
 ## Integration Benefits
 
 ### For Users
-- **Best of Both Worlds**: Combine JLD's advanced features with Core's native integration
+- **Best of Both Worlds**: Combine ha-mcp's advanced features with Core's native integration
 - **Future-Proof**: Automatically gain access to new Core MCP features
 - **Simplified Setup**: Optionally reduce external server complexity
 - **Enhanced Security**: Leverage Home Assistant's built-in security
@@ -271,7 +271,7 @@ CORE_INTEGRATION = {
 ### For Developers
 - **API Completeness**: Access to both REST API and internal Home Assistant APIs
 - **Testing Flexibility**: Test against both external and internal MCP implementations
-- **Feature Development**: Focus on unique JLD features while leveraging Core basics
+- **Feature Development**: Focus on unique ha-mcp features while leveraging Core basics
 - **Community Benefits**: Contribute improvements back to Home Assistant Core
 
 ## Technical Considerations
@@ -302,4 +302,4 @@ CORE_INTEGRATION = {
 - **User Adoption**: Opt-in rate for Core integration feature
 - **Issue Resolution**: Zero critical integration bugs in production
 
-This integration positions JLD as the premium MCP server experience while maintaining compatibility and leveraging Home Assistant's native capabilities.
+This integration positions ha-mcp as the premium MCP server experience while maintaining compatibility and leveraging Home Assistant's native capabilities.

@@ -6,8 +6,8 @@ Implement field filtering and response optimization for AI interactions to preve
 
 ## Current State Analysis
 
-### Existing JLD Token Usage
-JLD currently returns full entity data in most tool responses, leading to higher token consumption:
+### Existing ha-mcp Token Usage
+ha-mcp currently returns full entity data in most tool responses, leading to higher token consumption:
 - Full attribute sets returned regardless of relevance
 - No systematic field filtering based on domain or use case
 - Consistent response format across all tools

@@ -6,8 +6,8 @@ Full Home Assistant add-on management capabilities through MCP tools. Enable AI 
 
 ## Current State Analysis
 
-### JLD Infrastructure
-JLD currently has:
+### ha-mcp Infrastructure
+ha-mcp currently has:
 - Basic Home Assistant REST API access
 - No Supervisor API integration
 - No add-on management tools
