@@ -2,7 +2,7 @@
 
 ## Overview
 
-This feature implements the necessary infrastructure and processes to publish the Home Assistant MCP Server to the official Model Context Protocol Registry, providing massive discoverability boost and official ecosystem recognition.
+This feature implements the necessary infrastructure and processes to publish the Home Assistant MCP Server to the official Model Context Protocol Registry, providing discoverability and ecosystem recognition.
 
 ## Current State Analysis
 

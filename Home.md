@@ -35,55 +35,40 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 
 ## Priorities
 
-### P1: Foundation & Distribution (Q3 2025)
-**Immediate impact features**
+### P1: Foundation & Distribution
 
 #### P1-MCP-Registry: Official MCP Registry Publication
 - **Objective**: Publish to official Model Context Protocol Registry
-- **Impact**: Massive discoverability boost, official ecosystem recognition
 - **Dependencies**: Package validation, registry CLI setup, pypi project?
 - **[📋 Detailed Specification](2025-Q3-MCP-Registry)**
 
 #### P1-Docker-Image: Container Deployment Platform
 - **Objective**: Resolve the dependency for the next step (the HA Addon)
-- **Impact**: Simplified deployment, adoption
 - **Dependencies**: none
 - **Success Criteria**: Can deploy without uv, can run along side an HA container (eg: with docker-compose)
 - **[📋 Detailed Specification](2025-Q3-Docker-Image)**
 
 #### P1-HA-Addon: Package as Home Assistant Add-on
 - **Objective**: Native Home Assistant add-on for seamless integration
-- **Impact**: Zero-friction installation, HA ecosystem presence
 - **Dependencies**: Docker image deployment, Supervisor API integration, find the way to get a token and url of HA, find how to get in the store (if possible)
 - **[📋 Detailed Specification](2025-Q3-HA-Addon)**
 
-#### P1-WebSocket-Events: Enhanced Real-time Processing
-- **Objective**: Advanced WebSocket event filtering and data streaming
-- **Impact**: Superior real-time capabilities, performance optimization
+#### P1-WebSocket-Events: Real-time Event Processing
+- **Objective**: WebSocket event filtering and data streaming
 - **Dependencies**: Event processor architecture, pattern recognition
 - **Success Criteria**: can look back the events in the past minutes and can also listen for n seconds before getting back
 - **Notes**: We could use elicitation to ask to continue listening or not and for how much seconds. we can use progress fast mcp feature to stream the info back to the client
 - **[📋 Detailed Specification](2025-Q3-WebSocket-Events)**
 
-### P2: Advanced Features & Integration (Q4 2025)
-**Enhanced capabilities**
+### P2: Advanced Features & Integration
 
-#### P2-Backup-Handling: Configuration Backup and Rollback
-- **Objective**: Let MCP user have confidence it won't break their smart home
-- **Impact**: More adoption and unlock more workflows
-- **Success Criteria**: backup should not interrupt the flow of the LLM (for example, be fast or be done async) and be smartly triggered in a fashion that data loss would be minimal without storage or performance hog.
-- **Notes**: backup could be with HA implementation of backup, with version control, and/or with versioning of the objects.
-- **[📋 Detailed Specification](2025-Q4-Backup-Handling)**
-
-#### P2-MCP-Resources: Enhanced Resource Endpoints
+#### P2-MCP-Resources: Resource Endpoints
 - **Objective**: resource system with entity data access
-- **Impact**: Richer AI context, improved assistant responses
 - **Dependencies**: some understanding of how resources are used by LLM
 - **[📋 Detailed Specification](2025-Q4-MCP-Resources)**
 
-#### P2-Token-Efficiency: AI Optimization System
+#### P2-Token-Efficiency: Response Optimization
 - **Objective**: Field filtering and response optimization for AI interactions (prevent wall of json answers to mcp tools)
-- **Impact**: Reduced token usage, faster responses, cost optimization
 - **Notes**: verbosity system? the client can ask for specific fields or short-long answers?
 - **Dependencies**: stats on response length by tool (can be generated with an automated performance test. make a small, medium and large home setup. run the tests and get stats on the tool uses.)
 - **Success Metrics**: 50% token reduction on large home assistant instance
@@ -91,13 +76,11 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 
 #### P2-Core-Integration: Home Assistant Core MCP Bridge
 - **Objective**: Seamless integration with HA's native MCP server
-- **Impact**: Best of both worlds, native HA features + enhancements
 - **Dependencies**: SSE client, protocol translation, hybrid registry
-- **Success Metrics**: Transparent operation, enhanced tool coverage
+- **Success Metrics**: Transparent operation, tool coverage
 - **[📋 Detailed Specification](2025-Q4-Core-Integration)**
 
-### P3: Ecosystem & Management (Q1 2026)
-**Tune it**
+### P3: Ecosystem & Management
 
 #### P3-Support-More-Use-Cases
 - **Objective**: Assess tool coverage and add missing features
@@ -108,13 +91,11 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 - **Dependencies**: P2-Core-Integration: Home Assistant Core MCP Bridge
 - **[📋 Detailed Specification](2026-Q1-Tool-Disabling)**
 
-#### P3-HA-Update-Assistant: Intelligent Update Management
+#### P3-HA-Update-Assistant: Update Management
 - **Objective**: AI-powered Home Assistant update analysis and planning
-- **Impact**: Safer updates, changelog assessment, automated planning and execution.
 - **[📋 Detailed Specification](2026-Q1-HA-Update-Assistant)**
 
-### P4: Innovation & Community (Q2 2026)
-**Advanced features that push the boundaries of AI-home automation**
+### P4: Innovation & Community
 
 #### P4-Guided-Conversations: Interactive Conversation System
 - **Objective**: Multi-turn conversation workflows for common use cases (MCP prompt resource)
@@ -122,8 +103,8 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 #### P4-Register-with-More-MCP-Registries
 - **Objective**: Check at https://mastra.ai/mcp-registry-registry for registries for this MCP.
 
-#### P4-Addon-Management: Complete Add-on Lifecycle
-- **Objective**: Full Home Assistant add-on management capabilities
+#### P4-Addon-Management: Add-on Lifecycle
+- **Objective**: Home Assistant add-on management capabilities
 - **[📋 Detailed Specification](2026-Q2-Addon-Management)**
 
 #### P4-HACS-Integration: Custom Component Management
@@ -287,9 +268,14 @@ When resolving debt items:
 
 
 
-## ✅Done
+## ✅ Done
 
-split ha_manage_* into 3 : ha_manage_get_*, ha_manage_upsert_* and ha_manage_del_* to fillout the hints https://gofastmcp.com/servers/tools#param-annotations
+### Configuration Backup and Restore
+Fast local backups with configurable hint system (BACKUP_HINT). Backups exclude database for speed and use Home Assistant's default encryption password. Restore includes safety backup before operation.
 
-Review the ha_get_overview tool to get less details by default - Added detail_level parameter (minimal/standard/full) with configurable options
+### Tool Parameter Annotations
+Split ha_manage_* into separate functions (ha_config_get_*, ha_config_set_*, ha_config_delete_*) to use FastMCP parameter hints for better AI understanding.
+
+### Overview Tool Detail Levels
+Added detail_level parameter (minimal/standard/full) to ha_get_overview for configurable response verbosity.
 

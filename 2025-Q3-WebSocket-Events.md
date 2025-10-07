@@ -2,7 +2,7 @@
 
 ## Overview
 
-Advanced WebSocket event filtering and data streaming providing superior real-time capabilities and performance optimization. Can look back at events in the past minutes and listen for n seconds before returning results. Uses elicitation to ask about continuing listening and leverages FastMCP progress features for streaming.
+Advanced WebSocket event filtering and data streaming providing real-time capabilities and performance optimization. Can look back at events in the past minutes and listen for n seconds before returning results. Uses elicitation to ask about continuing listening and leverages FastMCP progress features for streaming.
 
 ## Current State Analysis
 
