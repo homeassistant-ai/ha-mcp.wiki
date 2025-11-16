@@ -7,6 +7,24 @@
 This idea: https://github.com/hpohlmann/home-assistant-mcp?tab=readme-ov-file#dynamic-entity-exposure
 Could be done with elicitation or with conversation.process.
 
+2025-11 : tried to make it work, but here is the problems:
+- Kind of hard to get one shots
+- the agents are too cautious. (Codex have instructions to "inspect before acting". Claude on Desktop is favoring other tools to know more before acting)
+- Could be tried later again by only enabling this tool or with a dedicated MCP.
+
+here is a base for the spec: 
+
+<details>
+<summary><b>Spec</b></summary>
+Add a new MCP tool that lets an AI run a Home Assistant script by name, while automatically filling in “placeholder” variables with real entity IDs.
+
+The tool itself creates a temporary script in Home Assistant from the provided script definition (actions + optional metadata); you do not create or store the script in HA ahead of time. Scripts define placeholders (like TARGET_LIGHT) plus search hints (names/keywords, optional weights, minimum confidence, optional fallback entity, and result limit) in a small manifest structure passed to the tool. When the tool is called, it fetches all HA entities and uses fuzzy matching (on entity_id, friendly_name, domain), combining the weighted search terms to pick the best entity for each placeholder. If a placeholder has a clearly best match above the confidence threshold, the tool resolves it automatically and remembers that choice for future calls; if it’s ambiguous, it returns an “elicitation” response with candidate entities, guidance text, and an elicitation_state token so the client can ask the user to choose or refine search terms, up to a small round limit. Once all placeholders are resolved, the tool calls script.turn_on on the temporary script with a variables map {placeholder_id: entity_id} plus any extra script_args, then deletes the temporary script from Home Assistant and returns a structured result describing resolution details and script execution status. The tool’s user-facing description (schema/metadata) should clearly explain this flow and include a couple of brief usage examples (e.g., a one-off light-control script and an example that goes through an elicitation step).
+
+ref: https://gofastmcp.com/servers/elicitation.md
+
+</details>
+
+
 ### 2
 
 when in a addon, backup using git instead of full backup feature
@@ -26,9 +44,6 @@ when in a addon, use a self-containned git-versionned custom_component to make a
 
 Update the roadmap for when the native MCP server will have more tools : we should integrate with it rather than duplicate.
 
-
-
-
 ## Overview
 
 This roadmap outlines the development path for enhancing the Home Assistant MCP Server. The roadmap is organized by priority levels (P1-P4) and focuses on expanding capabilities, improving user experience, and strengthening ecosystem integration.
@@ -36,22 +51,6 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 ## Priorities
 
 ### P1: Foundation & Distribution
-
-#### P1-MCP-Registry: Official MCP Registry Publication
-- **Objective**: Publish to official Model Context Protocol Registry
-- **Dependencies**: Package validation, registry CLI setup, pypi project?
-- **[📋 Detailed Specification](2025-Q3-MCP-Registry)**
-
-#### P1-Docker-Image: Container Deployment Platform
-- **Objective**: Resolve the dependency for the next step (the HA Addon)
-- **Dependencies**: none
-- **Success Criteria**: Can deploy without uv, can run along side an HA container (eg: with docker-compose)
-- **[📋 Detailed Specification](2025-Q3-Docker-Image)**
-
-#### P1-HA-Addon: Package as Home Assistant Add-on
-- **Objective**: Native Home Assistant add-on for seamless integration
-- **Dependencies**: Docker image deployment, Supervisor API integration, find the way to get a token and url of HA, find how to get in the store (if possible)
-- **[📋 Detailed Specification](2025-Q3-HA-Addon)**
 
 #### P1-WebSocket-Events: Real-time Event Processing
 - **Objective**: WebSocket event filtering and data streaming
@@ -74,31 +73,10 @@ This roadmap outlines the development path for enhancing the Home Assistant MCP 
 - **Success Metrics**: 50% token reduction on large home assistant instance
 - **[📋 Detailed Specification](2025-Q4-Token-Efficiency)**
 
-#### P2-Core-Integration: Home Assistant Core MCP Bridge
-- **Objective**: Seamless integration with HA's native MCP server
-- **Dependencies**: SSE client, protocol translation, hybrid registry
-- **Success Metrics**: Transparent operation, tool coverage
-- **[📋 Detailed Specification](2025-Q4-Core-Integration)**
-
 ### P3: Ecosystem & Management
 
-#### P3-Support-More-Use-Cases
-- **Objective**: Assess tool coverage and add missing features
-- **Dependencies**: Real world feedback (open issue please)
-
-#### P3-Tool-Disabling: Selective Tool Management
-- **Objective**: Toggle to disable tools that are redundant with core MCP implementation (no need to have 2 tools to turn off an entity)
-- **Dependencies**: P2-Core-Integration: Home Assistant Core MCP Bridge
-- **[📋 Detailed Specification](2026-Q1-Tool-Disabling)**
-
-#### P3-HA-Update-Assistant: Update Management
-- **Objective**: AI-powered Home Assistant update analysis and planning
-- **[📋 Detailed Specification](2026-Q1-HA-Update-Assistant)**
 
 ### P4: Innovation & Community
-
-#### P4-Guided-Conversations: Interactive Conversation System
-- **Objective**: Multi-turn conversation workflows for common use cases (MCP prompt resource)
 
 #### P4-Register-with-More-MCP-Registries
 - **Objective**: Check at https://mastra.ai/mcp-registry-registry for registries for this MCP.
@@ -131,33 +109,6 @@ Source comprehensive entity history and apply AI-powered insights. Propose new a
 
 ## Technical Debt & Future Improvements
 
-This section tracks technical debt items and future enhancement ideas.
-
-### High Priority
-
-#### 1. Split registry.py into Separate Modules
-**Issue:** `src/ha_mcp/tools/registry.py` is over 1100 lines and growing
-
-**Proposed Structure:**
-```
-src/ha_mcp/tools/
-├── __init__.py
-├── registry.py (orchestrator only)
-├── backup.py - Backup/restore tools ✅
-├── config.py - Configuration management (automations, scripts, helpers)
-├── device_control.py - Device control tools
-├── search.py - Entity search and discovery
-└── system.py - System info, weather, energy, etc.
-```
-
-**Benefits:**
-- Better code organization
-- Easier to maintain and test
-- Clearer separation of concerns
-
-**Location:** `src/ha_mcp/tools/registry.py:4-11`
-
----
 
 #### 2. Implement Actual Backup Restore Testing
 **Issue:** Current tests only validate restore parameters, don't actually test restore functionality
@@ -243,29 +194,6 @@ Deletion of backup is not exposed to as service. We would need to put a timestam
 
 ---
 
-#### 8. Automated Changelog Generation
-**Improvement:** Use `semantic-release` more effectively
-- Auto-generate CHANGELOG.md
-- Link PRs in release notes
-- Include breaking change warnings
-
----
-
-### Contributing
-
-When adding new technical debt items:
-1. Add them to this wiki page
-2. Reference the specific location in code (file:line)
-3. Explain the issue and why it's debt
-4. Propose a solution approach
-5. Estimate priority (High/Medium/Low)
-
-When resolving debt items:
-1. Create a feature branch
-2. Reference this document in PR description
-3. Update/remove the item from this list
-4. Add any new debt discovered during work
-
 
 
 ## ✅ Done
@@ -278,4 +206,36 @@ Split ha_manage_* into separate functions (ha_config_get_*, ha_config_set_*, ha_
 
 ### Overview Tool Detail Levels
 Added detail_level parameter (minimal/standard/full) to ha_get_overview for configurable response verbosity.
+
+
+
+
+
+#### P1-Docker-Image: Container Deployment Platform
+- **Objective**: Resolve the dependency for the next step (the HA Addon)
+- **Dependencies**: none
+- **Success Criteria**: Can deploy without uv, can run along side an HA container (eg: with docker-compose)
+- **[📋 Detailed Specification](2025-Q3-Docker-Image)**
+
+#### P1-HA-Addon: Package as Home Assistant Add-on
+- **Objective**: Native Home Assistant add-on for seamless integration
+- **Dependencies**: Docker image deployment, Supervisor API integration, find the way to get a token and url of HA, find how to get in the store (if possible)
+- **[📋 Detailed Specification](2025-Q3-HA-Addon)**
+
+
+
+#### P1-MCP-Registry: Official MCP Registry Publication
+- **Objective**: Publish to official Model Context Protocol Registry
+- **Dependencies**: Package validation, registry CLI setup, pypi project?
+- **[📋 Detailed Specification](2025-Q3-MCP-Registry)**
+
+
+
+#### P2-Core-Integration: Home Assistant Core MCP Bridge
+- **Objective**: Seamless integration with HA's native MCP server
+- **Dependencies**: SSE client, protocol translation, hybrid registry
+- **Success Metrics**: Transparent operation, tool coverage
+- **[📋 Detailed Specification](2025-Q4-Core-Integration)**
+
+superseeded with https://github.com/homeassistant-ai/ha-mcp/issues/44
 
